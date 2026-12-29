@@ -1,0 +1,96 @@
+{
+    "tool_name":"WHOAMI",
+    "binary":"whoami",
+    "category":"Linux Basics",
+    "description":"Display the effective username of the current user. This command is commonly used during Linux system exploration and privilege verification",
+    "difficulty":"Easy",
+
+    "command_structure":[
+        "binary",
+        "flags",
+        "raw_args"
+    ],
+
+    "pos_args":[
+        {
+            "name":"Not Applicable",
+            "description":"Whoami does not require positional arguments.",
+            "required":false
+        }
+    ],
+
+    "execution_policy":{
+        "allow_invalid_combinations":true,
+        "allow_missing_flag_value":true,
+        "notes":"Execution errors are preserved to support error-driven learning"
+    },
+
+    "categories":{
+        "miscellaneous":{
+            "label":"Miscellaneous",
+            "description":"Generic information and utility options."
+        },
+        "information":{
+            "label":"Information",
+            "description":"Display version and help information"
+        }
+    },
+
+    "flags":{
+        "Help":{
+            "value":"--help",
+            "category":"miscellaneous",
+            "description":"Display help information for the whoami command",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Lists the available command options."
+            ],
+            "common_errors":[]
+        },
+        "Version":{
+            "value":"--version",
+            "category":"information",
+            "description":"Display the installed version of whoami",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Useful for checking the installed GNU Coreutils version."
+            ],
+            "common_errors":[]
+        }
+    },
+
+    "hint_ladder":{
+        "level_1":"Think about which command tells you who you are currently logged in as.",
+        "level_2":"This command prints the effective username of the current shell session.",
+        "level_3":"Try running 'whoami'.",
+        "reveal_instruction":"Provide one or more complete whoami command examples that directly address the user's most recent question. Base the examples on the command the user most recently executed and the concepts currently being discussed. Explain briefly why each example is appropriate before presenting it."
+    },
+
+    "learning_notes":[
+        "Displays the effective username rather than the login username.",
+        "One of the first commands executed after gaining shell access.",
+        "Useful for verifying privilege escalation attempts.",
+        "Often paired with commands such as 'id' and 'groups' during Linux enumeration.",
+        "Requires no special privileges to execute."
+    ],
+
+    "common_errors":[
+        "Expecting whoami to display group membership instead of the username.",
+        "Confusing the effective user with the original login user.",
+        "Assuming whoami displays root because sudo was previously used in another shell."
+    ],
+
+    "examples":[
+        {
+            "command":"whoami",
+            "purpose":"Display the effective username of the current user"
+        },
+        {
+            "command":"sudo whoami",
+            "purpose":"Verify whether sudo privileges sucessfully elevate you to the root user"
+        }
+    ]
+
+}

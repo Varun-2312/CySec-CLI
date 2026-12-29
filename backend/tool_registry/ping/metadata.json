@@ -1,0 +1,161 @@
+{
+    "tool_name":"Ping",
+    "binary":"ping",
+    "category":"Linux Basics",
+    "description":"Send ICMP Echo Requests to verify network connectivity and measure response time between the local machine and a remote host. Ping is one of the first commands used when troubleshooting or exploring a network.",
+    "difficulty":"Easy",
+
+    "command_structure":[
+        "binary",
+        "flags",
+        "pos_args",
+        "raw_args"
+    ],
+
+    "pos_args":[
+        {
+            "name":"target",
+            "description":"Hostname or IP address of the target system.",
+            "required":true
+        }
+    ],
+
+    "execution_policy":{
+        "allow_invalid_combinations":true,
+        "allow_missing_flag_value":true,
+        "notes":"Execution errors are preserved to support error-driven learning."
+    },
+
+    "categories":{
+        "connectivity":{
+            "label":"Connectivity",
+            "description":"Control how ICMP Echo Requests are sent."
+        },
+        "miscellaneous":{
+            "label":"Miscellaneous",
+            "description":"General utility and output options."
+        }
+    },
+
+    "flags":{
+        "Count":{
+            "value":"-c",
+            "category":"connectivity",
+            "description":"Stop after sending a specified number of ICMP Echo Requests.",
+            "expects_value":true,
+            "value_hint":"4",
+            "requires_root":false,
+            "learning_notes":[
+                "Useful for preventing ping from running indefinitely."
+            ],
+            "common_errors":[
+                "Missing packet count."
+            ]
+        },
+
+        "Interval":{
+            "value":"-i",
+            "category":"connectivity",
+            "description":"Specify the delay between consecutive ping requests.",
+            "expects_value":true,
+            "value_hint":"1",
+            "requires_root":false,
+            "learning_notes":[
+                "The default interval is typically one second."
+            ],
+            "common_errors":[
+                "Invalid interval value."
+            ]
+        },
+
+        "Packet Size":{
+            "value":"-s",
+            "category":"connectivity",
+            "description":"Specify the size of the ICMP payload in bytes.",
+            "expects_value":true,
+            "value_hint":"64",
+            "requires_root":false,
+            "learning_notes":[
+                "Useful for testing MTU and packet fragmentation."
+            ],
+            "common_errors":[
+                "Missing packet size."
+            ]
+        },
+
+        "TTL":{
+            "value":"-t",
+            "category":"connectivity",
+            "description":"Set the Time-To-Live (TTL) value of outgoing packets.",
+            "expects_value":true,
+            "value_hint":"64",
+            "requires_root":false,
+            "learning_notes":[
+                "TTL limits how many network hops a packet can traverse."
+            ],
+            "common_errors":[
+                "Invalid TTL value."
+            ]
+        },
+
+        "Verbose":{
+            "value":"-v",
+            "category":"miscellaneous",
+            "description":"Display additional diagnostic information.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Useful for troubleshooting unusual network behavior."
+            ],
+            "common_errors":[]
+        },
+
+        "Help":{
+            "value":"--help",
+            "category":"miscellaneous",
+            "description":"Display help information.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[],
+            "common_errors":[]
+        }
+    },
+
+    "hint_ladder":{
+        "level_1":"Think about whether the target system is reachable over the network.",
+        "level_2":"Ping sends ICMP Echo Requests to determine whether another host is responding.",
+        "level_3":"Try pinging a hostname or IP address. The '-c' flag is commonly used to limit the number of packets sent.",
+        "reveal_instruction":"Provide one or more complete ping command examples that directly address the user's most recent question. Base the examples on the command the user most recently executed and the concepts currently being discussed. Explain briefly why each example is appropriate before presenting it."
+    },
+
+    "learning_notes":[
+        "Ping is one of the first commands used to verify basic network connectivity.",
+        "A successful ping confirms that the remote host is reachable, but it does not guarantee that specific services are available.",
+        "Round-trip time (RTT) measurements provide insight into network latency.",
+        "Some systems intentionally block ICMP Echo Requests, so a failed ping does not always mean the host is offline.",
+        "Ping is commonly used before performing deeper network reconnaissance with tools such as Nmap."
+    ],
+
+    "common_errors":[
+        "Assuming that a failed ping always means the target is offline.",
+        "Confusing network connectivity with service availability.",
+        "Forgetting to limit the number of packets using '-c', causing ping to run continuously.",
+        "Ignoring packet loss and focusing only on latency.",
+        "Attempting to ping invalid hostnames or incorrectly formatted IP addresses."
+    ],
+
+    "examples":[
+        {
+            "command":"ping google.com",
+            "purpose":"Verify basic connectivity to a remote host and observe latency measurements."
+        },
+        {
+            "command":"ping -c 4 8.8.8.8",
+            "purpose":"Send four ICMP Echo Requests to Google's public DNS server and stop automatically after the test completes."
+        },
+        {
+            "command":"ping -c 5 scanme.nmap.org",
+            "purpose":"Verify whether a target is reachable before beginning further reconnaissance with tools such as Nmap."
+        }
+    ]
+}

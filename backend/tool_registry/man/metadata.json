@@ -1,0 +1,141 @@
+{
+    "tool_name":"Manual",
+    "binary":"man",
+    "category":"Linux Basics",
+    "description":"Display the manual pages for Linux commands, system calls, libraries, and configuration files. It is one of the most important tools for learning Linux and discovering how unfamiliar commands work.",
+    "difficulty":"Easy",
+
+    "command_structure":[
+        "binary",
+        "flags",
+        "pos_args",
+        "raw_args"
+    ],
+
+    "pos_args":[
+        {
+            "name":"command",
+            "description":"The command, utility, or topic whose manual page should be displayed.",
+            "required":false
+        }
+    ],
+
+    "execution_policy":{
+        "allow_invalid_combinations":true,
+        "allow_missing_flag_value":true,
+        "notes":"Execution errors are preserved to support error-driven learning."
+    },
+
+    "categories":{
+        "manual_navigation":{
+            "label":"Manual Navigation",
+            "description":"Search and navigate Linux manual pages."
+        },
+        "miscellaneous":{
+            "label":"Miscellaneous",
+            "description":"General utility and information options."
+        }
+    },
+
+    "flags":{
+        "Keyword Search":{
+            "value":"-k",
+            "category":"manual_navigation",
+            "description":"Search manual page names and descriptions using a keyword.",
+            "expects_value":true,
+            "value_hint":"network",
+            "requires_root":false,
+            "learning_notes":[
+                "Useful when you know what you want to do but not which command performs it."
+            ],
+            "common_errors":[
+                "Missing keyword."
+            ]
+        },
+
+        "Short Description":{
+            "value":"-f",
+            "category":"manual_navigation",
+            "description":"Display a short description of a command.",
+            "expects_value":true,
+            "value_hint":"ls",
+            "requires_root":false,
+            "learning_notes":[
+                "Equivalent to using the whatis command."
+            ],
+            "common_errors":[
+                "Missing command name."
+            ]
+        },
+
+        "All Matches":{
+            "value":"-a",
+            "category":"manual_navigation",
+            "description":"Display all matching manual pages instead of only the first.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Useful when a topic exists in multiple manual sections."
+            ],
+            "common_errors":[]
+        },
+
+        "Help":{
+            "value":"--help",
+            "category":"miscellaneous",
+            "description":"Display help information.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[],
+            "common_errors":[]
+        },
+
+        "Version":{
+            "value":"--version",
+            "category":"miscellaneous",
+            "description":"Display the installed version of man.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[],
+            "common_errors":[]
+        }
+    },
+
+    "hint_ladder":{
+        "level_1":"Think about which Linux command or topic you want to learn more about.",
+        "level_2":"The man command displays detailed documentation for commands, utilities, libraries, and configuration files.",
+        "level_3":"Try opening the manual page for a command you already know, such as 'man ls' or 'man uname'.",
+        "reveal_instruction":"Provide one or more complete man command examples that directly address the user's most recent question. Base the examples on the command the user most recently executed and the concepts currently being discussed. Explain briefly why each example is appropriate before presenting it."
+    },
+
+    "learning_notes":[
+        "The man command is the primary source of documentation on Linux systems.",
+        "Learning to use man effectively reduces dependence on online searches.",
+        "Most cybersecurity tools include detailed manual pages explaining their options and usage.",
+        "Manual pages are divided into sections such as user commands, system calls, libraries, and administration tools.",
+        "Press 'q' to quit a manual page and '/' to search within it."
+    ],
+
+    "common_errors":[
+        "Searching for a command that is not installed on the system.",
+        "Assuming every tool has only one manual page.",
+        "Ignoring the SYNOPSIS section, which explains the command syntax.",
+        "Reading only the examples without understanding the option descriptions.",
+        "Forgetting that many manual pages contain searchable content using '/'."
+    ],
+
+    "examples":[
+        {
+            "command":"man ls",
+            "purpose":"Open the manual page for the ls command to understand its syntax, available options, and examples."
+        },
+        {
+            "command":"man -k network",
+            "purpose":"Search the manual database for commands related to networking when you do not know the exact command name."
+        },
+        {
+            "command":"man nmap",
+            "purpose":"Read the complete documentation for Nmap, including scan types, options, and examples before performing network reconnaissance."
+        }
+    ]
+}

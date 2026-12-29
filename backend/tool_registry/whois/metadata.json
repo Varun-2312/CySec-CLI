@@ -1,0 +1,160 @@
+{
+    "tool_name":"WHOIS",
+    "binary":"whois",
+    "category":"Reconnaissance",
+    "description":"WHOIS is a reconnaissance tool used to retrieve domain registration, ownership, and administrative information from public WHOIS databases.",
+    "difficulty":"Easy",
+
+    "command_structure":[
+        "binary",
+        "flags",
+        "pos_args",
+        "raw_args"
+    ],
+
+    "pos_args":[
+        {
+            "name":"target",
+            "description":"Domain name to query",
+            "required":true
+        }
+    ],
+
+    "execution_policy":{
+        "allow_invalid_combinations":true,
+        "allow_missing_flag_value":true,
+        "notes":"Execution errors are preserved to support error-driven learning"
+    },
+
+    "categories":{
+        "query":{
+            "label":"Query Options",
+            "description":"Control how WHOIS information is requested"
+        },
+        "connection":{
+            "label":"Connection",
+            "description":"Specify which WHOIS server to query"
+        },
+        "miscellaneous":{
+            "label":"Miscellaneous",
+            "Description":"Get help, control verbosity and other output option"
+        }
+    },
+
+    "flags":{
+        "Host":{
+            "value":"--host",
+            "category":"connection",
+            "description":"Specify the WHOIS server",
+            "expects_value":true,
+            "value_hint":"whois.iana.org",
+            "requires_root":false,
+            "learning_notes":[
+                "Useful for querying a specific WHOIS server"
+            ],
+            "common_errors":[
+                "Missing hostname"
+            ]
+        },
+        "Port":{
+            "value":"--port",
+            "category":"connection",
+            "description":"Specify the WHOIS server port",
+            "expects_value":true,
+            "value_hint":"43",
+            "requires_root":false,
+            "learning_notes":[
+                "Default WHOIS port is 43"
+            ],
+            "common_errors":[
+                "Missing port number"
+            ]
+        },
+        "IANA Lookup":{
+            "value":"-I",
+            "category":"query",
+            "description":"Query IANA first and follow referrals",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Useful for finding the authoritative WHOIS server"
+            ],
+            "common_errors":[]
+        },
+        "No Recursion":{
+            "value":"--no-recursion",
+            "category":"query",
+            "description":"Disable recursive lookups",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Stops after querying the initial WHOIS server"
+            ],
+            "common_errors":[]
+        },
+        "Hide legality":{
+            "value":"-H",
+            "category":"miscellaneous",
+            "description":"Hide legal disclaimers in output",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Useful when focusing only on registration information"
+            ],
+            "common_errors":[]
+        },
+        "Verbose":{
+            "value":"--verbose",
+            "category":"miscellaneous",
+            "description":"Displays a more detailed output",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[],
+            "common_errors":[]
+        },
+        "Help":{
+            "value":"--help",
+            "category":"miscellaneous",
+            "description":"Display help information for WHOIS",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[],
+            "common_errors":[]
+        }
+
+    },
+
+    "hint_ladder":{
+        "level_1":"Consider what information may exist about a domain beyond its hostname or IP address.",
+        "level_2":"Domain registration records often contain ownership, registrar, and administrative details that can aid reconnaissance.",
+        "level_3":"Think about what publicly available records could reveal who registered a domain and how it is managed.",
+        "reveal_instruction":"Provide one or more complete WHOIS command examples relevant to the user's current learning objective. Briefly explain what each command does and why it may be useful."
+    },
+
+    "learning_notes":[
+        "WHOIS is commonly used during reconnaissance to gather publicly available information about domains.",
+        "WHOIS records may contain registrar information, registration dates, expiration dates, nameservers, and administrative contacts.",
+        "Modern privacy protection services often hide personal registrant information.",
+        "WHOIS data should be combined with DNS enumeration and other reconnaissance techniques for a more complete understanding of a target.",
+        "The availability and detail of WHOIS information varies depending on the domain registrar and top-level domain."
+    ],
+
+    "common_errors":[
+        "Assuming WHOIS records always contain complete ownership information.",
+        "Confusing registrar information with domain ownership information.",
+        "Ignoring privacy protection services that may mask registrant details.",
+        "Expecting WHOIS to provide technical service information such as open ports or running services.",
+        "Using WHOIS results as the sole source of reconnaissance information."
+    ],
+
+    "examples":[
+        {
+            "command":"whois google.com",
+            "purpose":"Retrieve registration and ownership information for a domain"
+        },
+        {
+            "command":"whois openai.com",
+            "purpose":"View registrar, nameserver, and registration details for a domain"
+        }
+    ]
+}

@@ -1,0 +1,190 @@
+{
+    "tool_name":"SubFinder",
+    "binary":"subfinder",
+    "category":"Brute Force",
+    "description":"Discover subdomains of a target domain using passive online sources. Subfinder gathers information from public datasets and APIs without directly brute-forcing the target, making it a valuable reconnaissance tool during the early stages of a security assessment.",
+    "difficulty":"Medium",
+
+    "command_structure":[
+        "binary",
+        "flags",
+        "pos_args",
+        "raw_args"
+    ],
+
+    "pos_args":[
+        {
+            "name":"",
+            "description":"Subfinder does not use positional arguments. The target domain is specified using the -d flag.",
+            "required":false
+        }
+    ],
+
+    "execution_policy":{
+        "allow_invalid_combinations":true,
+        "allow_missing_flag_value":true,
+        "notes":"Execution errors are preserved to support error-driven learning."
+    },
+
+    "categories":{
+        "target":{
+            "label":"Target",
+            "description":"Specify the target domain and discovery scope."
+        },
+
+        "sources":{
+            "label":"Sources",
+            "description":"Control which passive sources are queried."
+        },
+
+        "output":{
+            "label":"Output",
+            "description":"Control result formatting and storage."
+        },
+
+        "miscellaneous":{
+            "label":"Miscellaneous",
+            "description":"General utility options."
+        }
+    },
+
+    "flags":{
+
+        "Domain":{
+            "value":"-d",
+            "category":"target",
+            "description":"Specify the target domain.",
+            "expects_value":true,
+            "value_hint":"example.com",
+            "requires_root":false,
+            "learning_notes":[
+                "This is the primary input required by Subfinder."
+            ],
+            "common_errors":[
+                "Missing target domain."
+            ]
+        },
+
+        "Silent":{
+            "value":"-silent",
+            "category":"output",
+            "description":"Display only discovered subdomains.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Useful when piping results into other tools."
+            ],
+            "common_errors":[]
+        },
+
+        "Output File":{
+            "value":"-o",
+            "category":"output",
+            "description":"Write discovered subdomains to a file.",
+            "expects_value":true,
+            "value_hint":"subdomains.txt",
+            "requires_root":false,
+            "learning_notes":[
+                "Useful for chaining reconnaissance tools."
+            ],
+            "common_errors":[]
+        },
+
+        "All Sources":{
+            "value":"-all",
+            "category":"sources",
+            "description":"Query every available passive data source.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "May increase discovery coverage but also increases execution time."
+            ],
+            "common_errors":[]
+        },
+
+        "Specific Sources":{
+            "value":"-sources",
+            "category":"sources",
+            "description":"Specify one or more passive sources to query.",
+            "expects_value":true,
+            "value_hint":"crtsh,virustotal",
+            "requires_root":false,
+            "learning_notes":[
+                "Useful when testing or comparing individual data sources."
+            ],
+            "common_errors":[]
+        },
+
+        "Recursive":{
+            "value":"-recursive",
+            "category":"sources",
+            "description":"Use only sources capable of recursive subdomain discovery.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Can reveal deeper levels of subdomains."
+            ],
+            "common_errors":[]
+        },
+
+        "Verbose":{
+            "value":"-v",
+            "category":"miscellaneous",
+            "description":"Display verbose execution information.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Useful for understanding which sources produced results."
+            ],
+            "common_errors":[]
+        },
+
+        "Help":{
+            "value":"-h",
+            "category":"miscellaneous",
+            "description":"Display help information.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[],
+            "common_errors":[]
+        }
+    },
+
+    "hint_ladder":{
+        "level_1":"Think about the organization or domain you want to investigate. Subfinder begins with a domain name rather than an IP address.",
+        "level_2":"Subfinder gathers subdomains from passive intelligence sources instead of actively probing the target.",
+        "level_3":"A basic Subfinder scan requires only the target domain supplied using the '-d' flag.",
+        "reveal_instruction":"Provide one or more complete Subfinder command examples that directly address the user's most recent question. Base the examples on the command the user most recently executed and the concepts currently being discussed. Explain briefly why each example is appropriate before presenting it."
+    },
+
+    "learning_notes":[
+        "Subfinder performs passive reconnaissance by collecting publicly available information rather than actively scanning the target.",
+        "Passive reconnaissance is generally quieter than brute-force enumeration because requests are made to third-party intelligence sources instead of the target itself.",
+        "Discovered subdomains often become input for tools such as HTTPX, Nmap, FFUF, or Gobuster.",
+        "Different passive sources provide different coverage, so results may vary between scans.",
+        "Subfinder is commonly one of the first tools executed during web reconnaissance."
+    ],
+
+    "common_errors":[
+        "Using an IP address instead of a domain name.",
+        "Expecting Subfinder to brute-force hidden subdomains.",
+        "Assuming passive sources always contain every existing subdomain.",
+        "Ignoring duplicate results gathered from multiple sources.",
+        "Forgetting to validate discovered subdomains before further testing."
+    ],
+
+    "examples":[
+        {
+            "command":"subfinder -d example.com",
+            "purpose":"Perform passive reconnaissance to discover publicly known subdomains belonging to the target domain."
+        },
+        {
+            "command":"subfinder -d example.com -all",
+            "purpose":"Query every available passive source to maximize subdomain discovery coverage."
+        },
+        {
+            "command":"subfinder -d example.com -silent -o subdomains.txt",
+            "purpose":"Save discovered subdomains to a file so they can be passed into tools such as HTTPX, FFUF, Gobuster, or Nmap for further reconnaissance."
+        }
+    ]
+}

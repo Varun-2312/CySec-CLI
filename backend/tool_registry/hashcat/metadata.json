@@ -1,0 +1,196 @@
+{
+    "tool_name":"Hashcat",
+    "binary":"hashcat",
+    "category":"Password Cracking",
+    "description":"Recover plaintext passwords from hashes using GPU-accelerated offline password cracking. Hashcat supports hundreds of hash algorithms and multiple attack modes, making it one of the fastest and most powerful password recovery tools available.",
+    "difficulty":"Difficult",
+
+    "command_structure":[
+        "binary",
+        "flags",
+        "pos_args",
+        "raw_args"
+    ],
+
+    "pos_args":[
+        {
+            "name":"hash_file",
+            "description":"File containing one or more password hashes.",
+            "required":true
+        },
+        {
+            "name":"wordlist",
+            "description":"Wordlist used during dictionary attacks.",
+            "required":true
+        }
+    ],
+
+    "execution_policy":{
+        "allow_invalid_combinations":true,
+        "allow_missing_flag_value":true,
+        "notes":"Execution errors are preserved to support error-driven learning."
+    },
+
+    "categories":{
+        "modes":{
+            "label":"Modes",
+            "description":"Specify the hash algorithm to crack or choose how candidate passwords are generated."
+        },
+        "performance":{
+            "label":"Performance",
+            "description":"Control execution speed and optimization."
+        },
+        "output":{
+            "label":"Output",
+            "description":"Display or save cracking results."
+        },
+        "miscellaneous":{
+            "label":"Miscellaneous",
+            "description":"General options."
+        }
+    },
+
+    "flags":{
+
+        "Hash Mode":{
+            "value":"-m",
+            "category":"modes",
+            "description":"Specify the hash algorithm.",
+            "expects_value":true,
+            "value_hint":"0 (MD5), 1000 (NTLM)",
+            "requires_root":false,
+            "learning_notes":[
+                "Every hash type has its own mode number."
+            ],
+            "common_errors":[
+                "Choosing the wrong hash mode."
+            ]
+        },
+
+        "Attack Mode":{
+            "value":"-a",
+            "category":"modes",
+            "description":"Specify the password attack strategy.",
+            "expects_value":true,
+            "value_hint":"0 (Dictionary), 3 (Brute Force)",
+            "requires_root":false,
+            "learning_notes":[
+                "Dictionary attacks are usually attempted before brute-force attacks."
+            ],
+            "common_errors":[
+                "Using an unsuitable attack mode."
+            ]
+        },
+
+        "Rules File":{
+            "value":"-r",
+            "category":"modes",
+            "description":"Apply rule-based transformations to candidate passwords.",
+            "expects_value":true,
+            "value_hint":"best64.rule",
+            "requires_root":false,
+            "learning_notes":[
+                "Rules generate password variations without requiring larger wordlists."
+            ],
+            "common_errors":[]
+        },
+
+        "Optimized Kernel":{
+            "value":"-O",
+            "category":"performance",
+            "description":"Enable optimized kernels for increased cracking speed.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Optimized kernels may reduce the maximum supported password length."
+            ],
+            "common_errors":[]
+        },
+
+        "Force":{
+            "value":"--force",
+            "category":"performance",
+            "description":"Ignore warnings and continue execution.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Generally discouraged unless you understand the warning."
+            ],
+            "common_errors":[]
+        },
+
+        "Output File":{
+            "value":"-o",
+            "category":"output",
+            "description":"Save cracked passwords to a file.",
+            "expects_value":true,
+            "value_hint":"cracked.txt",
+            "requires_root":false,
+            "learning_notes":[
+                "Useful for reviewing recovered credentials later."
+            ],
+            "common_errors":[]
+        },
+
+        "Show Cracked":{
+            "value":"--show",
+            "category":"output",
+            "description":"Display hashes that have already been cracked.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Does not perform additional cracking."
+            ],
+            "common_errors":[]
+        },
+
+        "Help":{
+            "value":"--help",
+            "category":"miscellaneous",
+            "description":"Display help information.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[],
+            "common_errors":[]
+        }
+
+    },
+
+    "hint_ladder":{
+        "level_1":"Think about what type of hash you are trying to crack. Different algorithms require different hash modes.",
+        "level_2":"Hashcat primarily requires three things: the hash mode, the hash file, and an attack method such as a wordlist.",
+        "level_3":"A common workflow uses '-m' to specify the hash algorithm, '-a 0' for a dictionary attack, followed by the hash file and a wordlist.",
+        "reveal_instruction":"Provide one or more complete Hashcat command examples that directly address the user's most recent question. Base the examples on the command the user most recently executed and the concepts currently being discussed. Explain briefly why each example is appropriate before presenting it."
+    },
+
+    "learning_notes":[
+        "Hashcat performs offline password cracking. It never communicates with the target system during the cracking process.",
+        "Choosing the correct hash mode is essential before attempting to crack hashes.",
+        "Dictionary attacks are typically much faster than brute-force attacks and are usually attempted first.",
+        "GPU acceleration allows Hashcat to test millions or even billions of password candidates per second depending on the hardware.",
+        "Hashcat is widely used during password audits, incident response, and penetration testing."
+    ],
+
+    "common_errors":[
+        "Selecting the wrong hash mode.",
+        "Using an empty or inappropriate wordlist.",
+        "Attempting brute-force attacks when a dictionary attack would be more efficient.",
+        "Ignoring hardware limitations and GPU memory requirements.",
+        "Assuming Hashcat performs online attacks against live systems."
+    ],
+
+    "examples":[
+        {
+            "command":"hashcat -m 0 -a 0 hashes.txt rockyou.txt",
+            "purpose":"Crack MD5 hashes using a dictionary attack with the rockyou wordlist. This is the most common introductory Hashcat workflow."
+        },
+        {
+            "command":"hashcat -m 1000 -a 0 hashes.txt rockyou.txt -r best64.rule",
+            "purpose":"Crack NTLM hashes using a dictionary attack enhanced with password mutation rules."
+        },
+        {
+            "command":"hashcat --show hashes.txt",
+            "purpose":"Display passwords that have already been successfully recovered without performing additional cracking."
+        }
+    ]
+}

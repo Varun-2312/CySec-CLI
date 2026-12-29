@@ -1,0 +1,206 @@
+{
+    "tool_name":"HTTPie",
+    "binary":"http",
+    "category":"Web Browsing",
+    "description":"Interact with web servers and REST APIs using a human-friendly command-line interface. HTTPie simplifies HTTP requests by providing intuitive syntax while exposing the same underlying HTTP concepts used by tools like curl.",
+    "difficulty":"Medium",
+
+    "command_structure":[
+        "binary",
+        "flags",
+        "pos_args",
+        "raw_args"
+    ],
+
+    "pos_args":[
+        {
+            "name":"url",
+            "description":"Target URL to send the request to.",
+            "required":false
+        }
+    ],
+
+    "execution_policy":{
+        "allow_invalid_combinations":true,
+        "allow_missing_flag_value":true,
+        "notes":"Execution errors are preserved to support error-driven learning."
+    },
+
+    "categories":{
+        "request":{
+            "label":"Request",
+            "description":"Specify the HTTP method and request behavior."
+        },
+        "headers_data":{
+            "label":"Headers & Data",
+            "description":"Add headers and send request data."
+        },
+        "output":{
+            "label":"Output",
+            "description":"Control the amount of information displayed."
+        },
+        "miscellaneous":{
+            "label":"Miscellaneous",
+            "description":"General utility and information options."
+        }
+    },
+
+    "flags":{
+        "GET":{
+            "value":"GET",
+            "category":"request",
+            "description":"Explicitly perform an HTTP GET request.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "GET is the default request method used to retrieve resources."
+            ],
+            "common_errors":[]
+        },
+
+        "POST":{
+            "value":"POST",
+            "category":"request",
+            "description":"Perform an HTTP POST request.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "POST is commonly used when submitting forms or sending JSON data."
+            ],
+            "common_errors":[]
+        },
+
+        "Follow Redirects":{
+            "value":"--follow",
+            "category":"request",
+            "description":"Automatically follow HTTP redirects.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Useful when testing websites that redirect users."
+            ],
+            "common_errors":[]
+        },
+
+        "Header":{
+            "value":"-h",
+            "category":"headers_data",
+            "description":"Display only the response headers.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Useful for quickly inspecting HTTP response headers."
+            ],
+            "common_errors":[]
+        },
+
+        "JSON Data":{
+            "value":":=",
+            "category":"headers_data",
+            "description":"Send a field as raw JSON.",
+            "expects_value":true,
+            "value_hint":"username:=admin",
+            "requires_root":false,
+            "learning_notes":[
+                "Unlike '=', ':=' preserves JSON data types."
+            ],
+            "common_errors":[
+                "Using '=' instead of ':=' when sending JSON values."
+            ]
+        },
+
+        "Form Data":{
+            "value":"--form",
+            "category":"headers_data",
+            "description":"Send request data as multipart/form-data.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Commonly used for testing file upload endpoints."
+            ],
+            "common_errors":[]
+        },
+
+        "Verbose":{
+            "value":"--verbose",
+            "category":"miscellaneous",
+            "description":"Display both the complete request and response.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Useful for understanding the full HTTP conversation."
+            ],
+            "common_errors":[]
+        },
+
+        "Headers":{
+            "value":"--headers",
+            "category":"output",
+            "description":"Display only HTTP headers.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Useful for quickly inspecting server responses."
+            ],
+            "common_errors":[]
+        },
+
+        "Help":{
+            "value":"--help",
+            "category":"miscellaneous",
+            "description":"Display help information.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[],
+            "common_errors":[]
+        },
+
+        "Version":{
+            "value":"--version",
+            "category":"miscellaneous",
+            "description":"Display the installed HTTPie version.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[],
+            "common_errors":[]
+        }
+    },
+
+    "hint_ladder":{
+        "level_1":"Think about what HTTP action you want to perform. Are you retrieving information, sending data, or inspecting a server's response?",
+        "level_2":"HTTPie uses readable syntax where HTTP methods such as GET and POST are written directly instead of using flags like curl.",
+        "level_3":"Begin by requesting a webpage with 'http GET <url>', then experiment with sending data using POST requests.",
+        "reveal_instruction":"Provide one or more complete HTTPie command examples that directly address the user's most recent question. Base the examples on the command the user most recently executed and the concepts currently being discussed. Explain briefly why each example is appropriate before presenting it."
+    },
+
+    "learning_notes":[
+        "HTTPie performs the same HTTP operations as curl but uses a syntax designed to be easier for humans to read and write.",
+        "Writing the HTTP method directly often makes commands easier to understand at a glance.",
+        "HTTPie automatically formats JSON requests and responses, making API testing more convenient.",
+        "Understanding HTTP concepts such as methods, headers, request bodies, and status codes is more important than memorizing tool-specific syntax.",
+        "Many penetration testers use HTTPie for quickly interacting with REST APIs before moving to more advanced tools such as Burp Suite."
+    ],
+
+    "common_errors":[
+        "Confusing HTTPie's syntax with curl's flag-based syntax.",
+        "Using '=' instead of ':=' when sending JSON values.",
+        "Forgetting to specify POST when sending data intentionally.",
+        "Ignoring HTTP status codes and focusing only on the response body.",
+        "Assuming HTTPie automatically follows redirects without the appropriate option."
+    ],
+
+    "examples":[
+        {
+            "command":"http GET https://example.com",
+            "purpose":"Retrieve a webpage using HTTPie's readable syntax. This demonstrates the equivalent of a basic curl GET request."
+        },
+        {
+            "command":"http GET https://example.com --headers",
+            "purpose":"Inspect only the HTTP response headers to understand how the web server responds without focusing on the page content."
+        },
+        {
+            "command":"http POST https://example.com/login username=admin password=secret",
+            "purpose":"Submit form-style data to a web application. This demonstrates how authentication requests and APIs can be tested using HTTPie's simplified syntax."
+        }
+    ]
+}

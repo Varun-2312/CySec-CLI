@@ -1,0 +1,217 @@
+{
+    "tool_name":"GoBuster",
+    "binary":"gobuster",
+    "category":"Brute Force",
+    "description":"Discover hidden directories, files, DNS subdomains, virtual hosts, and cloud storage buckets through brute-force enumeration. Gobuster is one of the most widely used web content discovery tools during penetration testing.",
+    "difficulty":"Difficult",
+
+    "command_structure":[
+        "binary",
+        "flags",
+        "pos_args",
+        "raw_args"
+    ],
+
+    "pos_args":[
+        {
+            "name":"mode",
+            "description":"Gobuster mode to execute, such as dir, dns, vhost or fuzz.",
+            "required":true
+        }
+    ],
+
+    "execution_policy":{
+        "allow_invalid_combinations":true,
+        "allow_missing_flag_value":true,
+        "notes":"Execution errors are preserved to support error-driven learning."
+    },
+
+    "categories":{
+        "target":{
+            "label":"Target & Wordlists",
+            "description":"Specify the target and wordlists used during enumeration."
+        },
+
+        "filtering":{
+            "label":"Filtering",
+            "description":"Hide responses that are not useful."
+        },
+
+        "output":{
+            "label":"Output",
+            "description":"Control output formatting and verbosity."
+        },
+
+        "miscellaneous":{
+            "label":"Miscellaneous",
+            "description":"General options."
+        }
+    },
+
+    "flags":{
+
+        "Target URL":{
+            "value":"-u",
+            "category":"target",
+            "description":"Specify the target URL.",
+            "expects_value":true,
+            "value_hint":"http://example.com",
+            "requires_root":false,
+            "learning_notes":[
+                "Required for directory enumeration."
+            ],
+            "common_errors":[
+                "Missing target URL."
+            ]
+        },
+
+        "Wordlist":{
+            "value":"-w",
+            "category":"target",
+            "description":"Specify the wordlist used during enumeration.",
+            "expects_value":true,
+            "value_hint":"common.txt",
+            "requires_root":false,
+            "learning_notes":[
+                "Every line becomes a discovery attempt."
+            ],
+            "common_errors":[]
+        },
+
+        "Extensions":{
+            "value":"-x",
+            "category":"target",
+            "description":"Append file extensions during directory or file enumeration.",
+            "expects_value":true,
+            "value_hint":"php,txt,bak",
+            "requires_root":false,
+            "learning_notes":[
+                "Useful when searching for source files or backups."
+            ],
+            "common_errors":[]
+        },
+
+        "Threads":{
+            "value":"-t",
+            "category":"target",
+            "description":"Specify the number of concurrent worker threads.",
+            "expects_value":true,
+            "value_hint":"50",
+            "requires_root":false,
+            "learning_notes":[
+                "Higher values increase scan speed but also increase server load."
+            ],
+            "common_errors":[]
+        },
+
+        "Exclude Status":{
+            "value":"-b",
+            "category":"filtering",
+            "description":"Exclude specified HTTP status codes.",
+            "expects_value":true,
+            "value_hint":"404",
+            "requires_root":false,
+            "learning_notes":[
+                "Useful when removing common error responses."
+            ],
+            "common_errors":[]
+        },
+
+        "Hide Length":{
+            "value":"--exclude-length",
+            "category":"filtering",
+            "description":"Hide responses having a specified content length.",
+            "expects_value":true,
+            "value_hint":"1234",
+            "requires_root":false,
+            "learning_notes":[
+                "Useful when every invalid page has the same response size."
+            ],
+            "common_errors":[]
+        },
+
+        "Output File":{
+            "value":"-o",
+            "category":"output",
+            "description":"Write scan results to a file.",
+            "expects_value":true,
+            "value_hint":"results.txt",
+            "requires_root":false,
+            "learning_notes":[
+                "Useful for later analysis."
+            ],
+            "common_errors":[]
+        },
+
+        "Verbose":{
+            "value":"-v",
+            "category":"output",
+            "description":"Display verbose output.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Shows additional scan details."
+            ],
+            "common_errors":[]
+        },
+
+        "Help":{
+            "value":"--help",
+            "category":"miscellaneous",
+            "description":"Display help information.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[],
+            "common_errors":[]
+        },
+
+        "Version":{
+            "value":"version",
+            "category":"miscellaneous",
+            "description":"Display the installed Gobuster version.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[],
+            "common_errors":[]
+        }
+
+    },
+
+    "hint_ladder":{
+        "level_1":"Think about what you are trying to discover. Are you enumerating directories, DNS subdomains, virtual hosts, or another target type?",
+        "level_2":"Gobuster begins with a mode such as 'dir', followed by a target URL and a wordlist. These three components form the basis of most Gobuster scans.",
+        "level_3":"A typical directory scan uses the 'dir' mode together with '-u' to specify the target URL and '-w' to provide a wordlist.",
+        "reveal_instruction":"Provide one or more complete Gobuster command examples that directly address the user's most recent question. Base the examples on the command the user most recently executed and the concepts currently being discussed. Explain briefly why each example is appropriate before presenting it."
+    },
+
+    "learning_notes":[
+        "Gobuster performs active brute-force enumeration using wordlists.",
+        "Different modes allow Gobuster to enumerate directories, DNS subdomains, virtual hosts, cloud storage buckets, and fuzzable resources.",
+        "The quality of the wordlist significantly influences discovery results.",
+        "Filtering response codes and response lengths reduces false positives and makes interesting findings easier to identify.",
+        "Gobuster is frequently used during the early reconnaissance phase of a web application assessment."
+    ],
+
+    "common_errors":[
+        "Forgetting to specify a Gobuster mode such as 'dir'.",
+        "Using an incorrect or missing wordlist.",
+        "Interpreting every HTTP 200 response as a successful discovery.",
+        "Launching scans with excessive thread counts against production systems.",
+        "Ignoring redirects, response lengths, and other indicators that distinguish valid content from error pages."
+    ],
+
+    "examples":[
+        {
+            "command":"gobuster dir -u http://example.com -w common.txt",
+            "purpose":"Enumerate hidden directories using a wordlist. This is the most common Gobuster workflow during web reconnaissance."
+        },
+        {
+            "command":"gobuster dir -u http://example.com -w common.txt -x php,txt,bak",
+            "purpose":"Search for hidden files by appending common file extensions during directory enumeration."
+        },
+        {
+            "command":"gobuster dns -d example.com -w subdomains.txt",
+            "purpose":"Discover DNS subdomains by brute-forcing possible hostnames against the target domain."
+        }
+    ]
+}

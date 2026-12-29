@@ -1,0 +1,61 @@
+{
+    "tool_name":"",
+    "binary":"",
+    "category":"",
+    "description":"",
+    "difficulty":"",
+
+    "command_structure":[],
+
+    "pos_args":[
+        {
+            "name":"",
+            "description":"",
+            "required":false
+        }
+    ],
+
+    "execution_policy":{
+        "allow_invalid_combinations":true,
+        "allow_missing_flag_value":true,
+        "notes":"Execution errors are preserved to support error-driven learning"
+    },
+
+    "categories":{
+        "flag category name":{
+            "label":"",
+            "description":""
+        }
+    },
+
+    "flags":{
+        "Flag Display name":{
+            "value":"",
+            "category":"",
+            "description":"",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[],
+            "common_errors":[]
+        }
+    },
+
+    "hint_ladder":{
+        "level_1":"",
+        "level_2":"",
+        "level_3":"",
+        "reveal_instruction":"Provide one or more complete Nmap command examples that directly address the user's most recent question. Base the examples on the command the user most recently executed and the concepts currently being discussed. Explain briefly why each example is appropriate before presenting it."
+    },
+
+    "learning_notes":[],
+
+    "common_errors":[],
+
+    "examples":[
+        {
+            "command":"",
+            "purpose":""
+        }
+    ]
+
+}

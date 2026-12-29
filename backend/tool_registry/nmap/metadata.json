@@ -1,0 +1,227 @@
+{
+    "tool_name":"NMAP",
+    "binary":"nmap",
+    "category":"Reconnaissance",
+    "description":"Nmap is a network exploration and security auditing tool used for host discovery and port scanning.",
+    "difficulty":"Medium",
+
+    "command_structure":[
+        "binary",
+        "flags",
+        "pos_args",
+        "raw_args"
+    ],
+
+    "pos_args":[
+        {
+            "name":"target",
+            "description":"Host or network to scan",
+            "required":false
+        }
+    ],
+
+    "execution_policy":{
+        "allow_invalid_combinations":true,
+        "allow_missing_flag_value":true,
+        "notes":"Execution errors are preserved to support error-driven learning"
+    },
+
+    "categories":{
+        "scan_technique":{
+            "label":"Scan Technique",
+            "description":"Control how Nmap probes the target"
+        },
+        "ports":{
+            "label":"Port Selection",
+            "description":"Specify which ports should be scanned"
+        },
+        "miscellaneous":{
+            "label":"Miscellaneous",
+            "description":"Get help, control verbosity and other output options"
+        },
+        "os_service":{
+            "label":"Detection",
+            "description":"Identify operating systems and running services"
+        }
+    },
+
+    "flags":{
+        "Ping":{
+            "value":"-sn",
+            "category":"scan_technique",
+            "description":"Ping scan to discover live hosts without scanning ports",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Useful for host discovery before deeper scans",
+                "Does not perform port scanning"
+            ],
+            "common_errors":[]
+        },
+        "TCP SYN":{
+            "value":"-sS",
+            "category":"scan_technique",
+            "description":"TCP SYN scan, also known as a stealth scan",
+            "expects_value":false,
+            "requires_root":true,
+            "learning_notes":[
+                "Requires elevated privileges",
+                "May be blocked by firewalls"
+            ],
+            "common_errors":[
+                "Operation not permitted when not running with sufficient privileges"
+            ]
+        },
+        "Add Port":{
+            "value":"-p",
+            "category":"ports",
+            "description":"Specify ports or port ranges to scan",
+            "expects_value":true,
+            "requires_root":false,
+            "value_hint":"80,443 or 1-1000",
+            "learning_notes":[
+                "Allows scanning specific ports instead of all default ports"
+            ],
+            "common_errors":[
+                "Missing port value",
+                "Invalid port format"
+            ]
+        },
+        "Fast scan":{
+            "value": "-F",
+            "category":"ports",
+            "description":"Fast scan of the top 100 most common ports",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Quicker than scanning all ports",
+                "May miss uncommon services"
+            ],
+            "common_errors":[]
+        },
+        "TCP Connect":{
+            "value":"-sT",
+            "category":"scan_technique",
+            "description":"Perform a full TCP connect scan",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Useful when SYN scans are unavailable",
+                "More detectable than SYN scans"
+            ],
+            "common_errors":[]
+        },
+        "UDP Scan":{
+            "value":"-sU",
+            "category":"scan_technique",
+            "description":"Scan UDP ports",
+            "expects_value":false,
+            "requires_root":true,
+            "learning_notes":[
+                "Useful for discovering UDP services such as DNS and SNMP"
+            ],
+            "common_errors":[]
+        },
+        "Top Ports":{
+            "value":"--top-ports",
+            "category":"ports",
+            "description":"Scan the most common ports",
+            "expects_value":true,
+            "requires_root":false,
+            "learning_notes":[
+                "Faster than scanning every port"
+            ],
+            "common_errors":[
+                "Missing number of ports"
+            ]
+        },
+        "Service Version":{
+            "value":"-sV",
+            "category":"os_service",
+            "description":"Detect service versions",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Attempts to identify the version of services running on open ports"
+            ],
+            "common_errors":[]
+        },
+        "Operating System":{
+            "value":"-O",
+            "category":"os_service",
+            "description":"Attempt operating system detection",
+            "expects_value":false,
+            "requires_root":true,
+            "learning_notes":[
+                "Requires sufficient privileges for best accuracy"
+            ],
+            "common_errors":[]
+        },
+        "Aggressive Scan":{
+            "value":"-A",
+            "category":"os_service",
+            "description":"Enable OS detection, version detection, scripts and traceroute",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Runs multiple reconnaissance techniques together"
+            ],
+            "common_errors":[]
+        },
+        "Verbose":{
+            "value":"-v",
+            "category":"miscellaneous",
+            "description":"Displays a more detailed output",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[],
+            "common_errors":[]
+        },
+        "Help":{
+            "value":"-h",
+            "category":"miscellaneous",
+            "description":"Display help information for Nmap",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[],
+            "common_errors":[]
+        }
+    },
+
+    "hint_ladder":{
+        "level_1":"Think about what information your current scan has revealed and what information about the target is still unknown.",
+        "level_2":"Nmap offers different scan types for discovering hosts, ports, services, operating systems, and other characteristics. Consider what category of information would be most useful next.",
+        "level_3":"Different reconnaissance goals require different scan techniques. Think about whether you need to identify open ports, running services, operating system details, or other network information.",
+        "reveal_instruction":"Provide one or more complete Nmap command examples that directly address the user's most recent question. Base the examples on the command the user most recently executed and the concepts currently being discussed. Explain briefly why each example is appropriate before presenting it."
+    },
+
+    "learning_notes":[
+        "Nmap is primarily a reconnaissance and discovery tool used to gather information about hosts, services, and networks.",
+        "Different scan types reveal different categories of information, such as host availability, open ports, service versions, and operating system details.",
+        "The usefulness of a scan depends on choosing the appropriate technique for the information you are trying to gather.",
+        "Reconnaissance is often an iterative process. Information obtained from one scan may help determine what type of scan should be performed next.",
+        "Understanding scan results is just as important as running scans. Focus on interpreting discovered hosts, ports, services, and other findings."
+    ],
+
+    "common_errors":[
+        "Running scans without clearly understanding what information is being sought.",
+        "Using advanced scan types before performing basic reconnaissance and host discovery.",
+        "Assuming that a host being online automatically means services are accessible.",
+        "Misinterpreting filtered, closed, and open port states.",
+        "Ignoring scan results and focusing only on command execution.",
+        "Scanning the wrong target due to hostname, IP address, or network range mistakes.",
+        "Using aggressive or noisy scans without understanding their impact on the target environment."
+    ],
+
+    "examples":[
+        {
+            "command":"nmap -sn 192.168.1.0/24",
+            "purpose":"Discover live hosts on a local network"
+        },
+        {
+            "command":"nmap -sS -p 80,443 scanme.nmap.org",
+            "purpose":"Scan common web ports using a SYN scan"
+        }
+    ]
+
+}

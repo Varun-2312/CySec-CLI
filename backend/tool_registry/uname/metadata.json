@@ -1,0 +1,147 @@
+{
+    "tool_name":"UNAME",
+    "binary":"uname",
+    "category":"Linux Basics",
+    "description":"Display information about the current operating system, kernel, and machine architecture. It is commonly used during Linux system enumeration and environment discovery.",
+    "difficulty":"Easy",
+
+    "command_structure":[
+        "binary",
+        "flags",
+        "raw_args"
+    ],
+
+    "pos_args":[
+        {
+            "name":"",
+            "description":"uname does not require positional arguments.",
+            "required":false
+        }
+    ],
+
+    "execution_policy":{
+        "allow_invalid_combinations":true,
+        "allow_missing_flag_value":true,
+        "notes":"Execution errors are preserved to support error-driven learning."
+    },
+
+    "categories":{
+        "system_information":{
+            "label":"System Information",
+            "description":"Display information about the operating system and hardware."
+        },
+        "miscellaneous":{
+            "label":"Miscellaneous",
+            "description":"General utility and information options."
+        }
+    },
+
+    "flags":{
+        "All Information":{
+            "value":"-a",
+            "category":"system_information",
+            "description":"Display all available system information.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "One of the most commonly used uname options.",
+                "Combines several pieces of system information into one output."
+            ],
+            "common_errors":[]
+        },
+
+        "Kernel Name":{
+            "value":"-s",
+            "category":"system_information",
+            "description":"Display the kernel name.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Usually returns Linux on Linux systems."
+            ],
+            "common_errors":[]
+        },
+
+        "Kernel Release":{
+            "value":"-r",
+            "category":"system_information",
+            "description":"Display the kernel release version.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Useful when researching kernel vulnerabilities."
+            ],
+            "common_errors":[]
+        },
+
+        "Machine Architecture":{
+            "value":"-m",
+            "category":"system_information",
+            "description":"Display the machine hardware architecture.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Common outputs include x86_64, aarch64 and armv7l."
+            ],
+            "common_errors":[]
+        },
+
+        "Help":{
+            "value":"--help",
+            "category":"miscellaneous",
+            "description":"Display help information.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[],
+            "common_errors":[]
+        },
+
+        "Version":{
+            "value":"--version",
+            "category":"miscellaneous",
+            "description":"Display the installed version of uname.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[],
+            "common_errors":[]
+        }
+    },
+
+    "hint_ladder":{
+        "level_1":"Think about what information you want to learn about the current Linux system. Is it the operating system, kernel version, or hardware architecture?",
+        "level_2":"Different uname flags reveal different aspects of the system. Consider whether you need a specific detail or a complete overview.",
+        "level_3":"The '-a' flag is commonly used to display most available system information at once.",
+        "reveal_instruction":"Provide one or more complete uname command examples that directly address the user's most recent question. Base the examples on the command the user most recently executed and the concepts currently being discussed. Explain briefly why each example is appropriate before presenting it."
+    },
+
+    "learning_notes":[
+        "uname is commonly used during Linux enumeration to identify the operating environment.",
+        "Kernel version information is often used when researching publicly known vulnerabilities.",
+        "The machine architecture determines which software and exploits are compatible with the system.",
+        "The '-a' option provides a quick overview of the system in a single command.",
+        "uname is a read-only information gathering tool and does not modify the system."
+    ],
+
+    "common_errors":[
+        "Assuming that 'uname -a' displays every possible system detail.",
+        "Confusing the operating system version with the kernel version.",
+        "Ignoring the machine architecture when selecting software or exploits.",
+        "Assuming kernel version alone determines whether a vulnerability is exploitable.",
+        "Using uname output without considering distribution-specific information."
+    ],
+
+    "examples":[
+        {
+            "command":"uname",
+            "purpose":"Display the kernel name."
+        },
+        {
+            "command":"uname -a",
+            "purpose":"Display a complete summary of the current system."
+        },
+        {
+            "command":"uname -r",
+            "purpose":"Display the kernel release version for compatibility checks and vulnerability research."
+        }
+    ]
+}

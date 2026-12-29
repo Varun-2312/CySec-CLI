@@ -1,0 +1,72 @@
+# Local recovery and private academic material
+/.local-recovery/
+/About the Command Line.md
+backups/
+*.bak
+*.tmp
+*.swp
+*~
+
+# Python environments, caches and test output
+.venv/
+venv/
+win-env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Frontend dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+.vite/
+.vite-temp/
+.eslintcache
+coverage/
+
+# Local configuration, credentials and runtime data
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+logs/
+*.log
+runtime/
+sessions/
+learning_notes.*
+private-notes/
+*.sqlite*
+*.db
+local-data/
+wordlists/
+hashes/
+hashes.txt
+cracked.txt
+private-fixtures/
+training-data/local/
+*.pot
+*.potfile
+*.restore
+
+# Assets pending redistribution review
+/frontend/src/assets/fonts/_decterm.ttf
+/frontend/public/logo.png
+/frontend/public/Matrix-Code-PNG-Photo 1.png
+/frontend/public/favicon.svg
+/frontend/public/icons.svg
+
+# Editor and OS state
+/.github/modernize/.runtime/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

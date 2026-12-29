@@ -1,0 +1,220 @@
+{
+    "tool_name":"Curl",
+    "binary":"curl",
+    "category":"Web Browsing",
+    "description":"Transfer data to and from web servers using URLs. Curl is one of the most widely used command-line tools for interacting with HTTP APIs, downloading files, testing web applications, and inspecting HTTP requests and responses.",
+    "difficulty":"Medium",
+
+    "command_structure":[
+        "binary",
+        "flags",
+        "pos_args",
+        "raw_args"
+    ],
+
+    "pos_args":[
+        {
+            "name":"url",
+            "description":"Target URL to send the request to.",
+            "required":false
+        }
+    ],
+
+    "execution_policy":{
+        "allow_invalid_combinations":true,
+        "allow_missing_flag_value":true,
+        "notes":"Execution errors are preserved to support error-driven learning."
+    },
+
+    "categories":{
+        "request":{
+            "label":"Request",
+            "description":"Control the type of HTTP request sent to the server."
+        },
+        "headers_data":{
+            "label":"Headers & Data",
+            "description":"Customize HTTP headers and request body."
+        },
+        "output":{
+            "label":"Output",
+            "description":"Control how responses are displayed or saved."
+        },
+        "miscellaneous":{
+            "label":"Miscellaneous",
+            "description":"General utility and debugging options."
+        }
+    },
+
+    "flags":{
+        "Request Method":{
+            "value":"-X",
+            "category":"request",
+            "description":"Specify the HTTP request method.",
+            "expects_value":true,
+            "value_hint":"GET, POST, PUT, DELETE",
+            "requires_root":false,
+            "learning_notes":[
+                "Allows sending HTTP methods other than GET."
+            ],
+            "common_errors":[
+                "Missing HTTP method."
+            ]
+        },
+
+        "Headers Only":{
+            "value":"-I",
+            "category":"request",
+            "description":"Retrieve only the HTTP response headers.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Useful for quickly inspecting server information."
+            ],
+            "common_errors":[]
+        },
+
+        "Follow Redirects":{
+            "value":"-L",
+            "category":"request",
+            "description":"Automatically follow HTTP redirects.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Useful when websites redirect to another URL."
+            ],
+            "common_errors":[]
+        },
+
+        "Header":{
+            "value":"-H",
+            "category":"headers_data",
+            "description":"Add a custom HTTP request header.",
+            "expects_value":true,
+            "value_hint":"\"Authorization: Bearer TOKEN\"",
+            "requires_root":false,
+            "learning_notes":[
+                "Frequently used for API authentication."
+            ],
+            "common_errors":[
+                "Invalid header format."
+            ]
+        },
+
+        "Request Body":{
+            "value":"-d",
+            "category":"headers_data",
+            "description":"Send data in the HTTP request body.",
+            "expects_value":true,
+            "value_hint":"\"username=admin\"",
+            "requires_root":false,
+            "learning_notes":[
+                "Automatically changes the request to POST unless another method is specified."
+            ],
+            "common_errors":[
+                "Missing request body."
+            ]
+        },
+
+        "Multipart Form":{
+            "value":"-F",
+            "category":"headers_data",
+            "description":"Send multipart/form-data, commonly used for file uploads.",
+            "expects_value":true,
+            "value_hint":"\"file=@image.png\"",
+            "requires_root":false,
+            "learning_notes":[
+                "Commonly used when testing upload functionality."
+            ],
+            "common_errors":[]
+        },
+
+        "Save Output":{
+            "value":"-o",
+            "category":"output",
+            "description":"Save the response body to a specified file.",
+            "expects_value":true,
+            "value_hint":"response.html",
+            "requires_root":false,
+            "learning_notes":[
+                "Useful for downloading web pages or API responses."
+            ],
+            "common_errors":[
+                "Missing filename."
+            ]
+        },
+
+        "Verbose":{
+            "value":"-v",
+            "category":"miscellaneous",
+            "description":"Display detailed request and response information.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Shows headers exchanged between client and server."
+            ],
+            "common_errors":[]
+        },
+
+        "Ignore TLS Errors":{
+            "value":"-k",
+            "category":"output",
+            "description":"Ignore certificate validation errors.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Useful when testing servers with self-signed certificates."
+            ],
+            "common_errors":[
+                "Should not be used in production environments."
+            ]
+        },
+
+        "Help":{
+            "value":"--help",
+            "category":"miscellaneous",
+            "description":"Display help information.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[],
+            "common_errors":[]
+        }
+    },
+
+    "hint_ladder":{
+        "level_1":"Think about what kind of HTTP interaction you want to perform. Are you simply retrieving a page, sending data, or inspecting headers?",
+        "level_2":"Curl can send different HTTP methods, custom headers, request bodies, and download responses. Consider which part of the HTTP request you need to control.",
+        "level_3":"Common beginner tasks include retrieving a webpage, viewing response headers using '-I', sending POST data with '-d', and adding headers with '-H'.",
+        "reveal_instruction":"Provide one or more complete curl command examples that directly address the user's most recent question. Base the examples on the command the user most recently executed and the concepts currently being discussed. Explain briefly why each example is appropriate before presenting it."
+    },
+
+    "learning_notes":[
+        "Curl is one of the most widely used command-line tools for interacting with web servers and APIs.",
+        "Almost every web security assessment involves inspecting or manipulating HTTP requests and responses.",
+        "Understanding HTTP methods, headers, and request bodies is more important than memorizing curl flags.",
+        "Verbose mode helps visualize the complete HTTP conversation between the client and the server.",
+        "Curl forms the foundation for understanding many web security tools such as Burp Suite, FFUF, Gobuster, and SQLMap."
+    ],
+
+    "common_errors":[
+        "Using an incorrect HTTP method for the intended operation.",
+        "Forgetting to quote request headers or request body data.",
+        "Assuming every website accepts GET requests for every endpoint.",
+        "Ignoring HTTP status codes returned by the server.",
+        "Using '-k' without understanding the security implications."
+    ],
+
+    "examples":[
+        {
+            "command":"curl https://example.com",
+            "purpose":"Retrieve the HTML content of a webpage. This is the simplest HTTP GET request and forms the basis of most web interactions."
+        },
+        {
+            "command":"curl -I https://example.com",
+            "purpose":"Retrieve only the HTTP response headers to inspect server information without downloading the page content."
+        },
+        {
+            "command":"curl -X POST -H \"Content-Type: application/json\" -d '{\"username\":\"admin\"}' https://example.com/login",
+            "purpose":"Send a JSON POST request to a web application. This demonstrates how APIs and login endpoints are commonly tested during security assessments."
+        }
+    ]
+}

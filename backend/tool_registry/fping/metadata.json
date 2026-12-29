@@ -1,0 +1,197 @@
+{
+    "tool_name":"Fping",
+    "binary":"fping",
+    "category":"Reconnaissance",
+    "description":"Discover and verify the reachability of multiple hosts by sending ICMP Echo Requests in parallel. Fping is optimized for fast host discovery and is commonly used before deeper network reconnaissance.",
+    "difficulty":"Medium",
+
+    "command_structure":[
+        "binary",
+        "flags",
+        "pos_args",
+        "raw_args"
+    ],
+
+    "pos_args":[
+        {
+            "name":"target",
+            "description":"Hostname, IP address, network range, or file containing targets.",
+            "required":true
+        }
+    ],
+
+    "execution_policy":{
+        "allow_invalid_combinations":true,
+        "allow_missing_flag_value":true,
+        "notes":"Execution errors are preserved to support error-driven learning."
+    },
+
+    "categories":{
+        "host_discovery":{
+            "label":"Host Discovery",
+            "description":"Control how hosts are probed and discovered."
+        },
+        "output":{
+            "label":"Output",
+            "description":"Control how scan results are displayed."
+        },
+        "miscellaneous":{
+            "label":"Miscellaneous",
+            "description":"General utility and information options."
+        }
+    },
+
+    "flags":{
+        "Alive Hosts":{
+            "value":"-a",
+            "category":"host_discovery",
+            "description":"Display only hosts that respond to ICMP Echo Requests.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Useful when identifying reachable systems during reconnaissance."
+            ],
+            "common_errors":[]
+        },
+
+        "Read Targets From File":{
+            "value":"-f",
+            "category":"host_discovery",
+            "description":"Read target hosts from a file.",
+            "expects_value":true,
+            "value_hint":"targets.txt",
+            "requires_root":false,
+            "learning_notes":[
+                "Useful when scanning large lists of hosts."
+            ],
+            "common_errors":[
+                "Target file does not exist."
+            ]
+        },
+
+        "Count":{
+            "value":"-c",
+            "category":"host_discovery",
+            "description":"Send a fixed number of ICMP Echo Requests to each target.",
+            "expects_value":true,
+            "value_hint":"4",
+            "requires_root":false,
+            "learning_notes":[
+                "Useful for repeatable connectivity tests."
+            ],
+            "common_errors":[
+                "Missing packet count."
+            ]
+        },
+
+        "Interval":{
+            "value":"-i",
+            "category":"host_discovery",
+            "description":"Specify the interval between sending packets.",
+            "expects_value":true,
+            "value_hint":"100",
+            "requires_root":false,
+            "learning_notes":[
+                "Smaller intervals increase scanning speed."
+            ],
+            "common_errors":[]
+        },
+
+        "Quiet":{
+            "value":"-q",
+            "category":"output",
+            "description":"Display only summary statistics after the scan completes.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Useful when scanning many hosts."
+            ],
+            "common_errors":[]
+        },
+
+        "Unreachable Hosts":{
+            "value":"-u",
+            "category":"output",
+            "description":"Display only hosts that did not respond.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Useful for identifying offline systems."
+            ],
+            "common_errors":[]
+        },
+
+        "Generate Targets":{
+            "value":"-g",
+            "category":"host_discovery",
+            "description":"Generate a sequential range of IP addresses to scan.",
+            "expects_value":true,
+            "value_hint":"192.168.1.1 192.168.1.254",
+            "requires_root":false,
+            "learning_notes":[
+                "Ideal for quickly scanning an entire subnet."
+            ],
+            "common_errors":[
+                "Invalid IP address range."
+            ]
+        },
+
+        "Help":{
+            "value":"--help",
+            "category":"miscellaneous",
+            "description":"Display help information.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[],
+            "common_errors":[]
+        },
+
+        "Version":{
+            "value":"--version",
+            "category":"miscellaneous",
+            "description":"Display the installed version of fping.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[],
+            "common_errors":[]
+        }
+    },
+
+    "hint_ladder":{
+        "level_1":"Think about whether you're checking one host or many. Fping is designed for large-scale host discovery rather than single-host troubleshooting.",
+        "level_2":"Fping can probe multiple hosts simultaneously, making it much faster than repeatedly running ping.",
+        "level_3":"A common reconnaissance workflow is scanning an entire subnet with '-g' or reading a list of targets using '-f'.",
+        "reveal_instruction":"Provide one or more complete fping command examples that directly address the user's most recent question. Base the examples on the command the user most recently executed and the concepts currently being discussed. Explain briefly why each example is appropriate before presenting it."
+    },
+
+    "learning_notes":[
+        "Fping is optimized for quickly checking the reachability of many hosts simultaneously.",
+        "Unlike ping, fping is designed for host discovery rather than interactive troubleshooting.",
+        "Parallel probing makes fping significantly faster when scanning large networks.",
+        "Fping is commonly used before Nmap to identify which hosts are online.",
+        "Some organizations block ICMP traffic, so unreachable results do not always indicate that a host is offline."
+    ],
+
+    "common_errors":[
+        "Using fping for detailed service discovery instead of host discovery.",
+        "Assuming unreachable hosts are powered off when ICMP may simply be filtered.",
+        "Scanning very large address ranges too aggressively on production networks.",
+        "Providing an incorrectly formatted IP range when using '-g'.",
+        "Confusing fping with the traditional ping command."
+    ],
+
+    "examples":[
+        {
+            "command":"fping 192.168.1.10",
+            "purpose":"Verify whether a single host responds to ICMP Echo Requests using fping's faster probing engine."
+        },
+        {
+            "command":"fping -g 192.168.1.1 192.168.1.254",
+            "purpose":"Perform rapid host discovery across an entire subnet before beginning deeper reconnaissance with tools such as Nmap."
+        },
+        {
+            "command":"fping -a -f targets.txt",
+            "purpose":"Read a list of targets from a file and display only the hosts that are currently reachable, making it easier to identify live systems during reconnaissance."
+        }
+    ]
+}

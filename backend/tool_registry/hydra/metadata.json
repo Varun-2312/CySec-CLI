@@ -1,0 +1,204 @@
+{
+    "tool_name":"Hydra",
+    "binary":"hydra",
+    "category":"Password Cracking",
+    "description":"Test usernames and passwords against live network services using automated online authentication attempts. Hydra supports dozens of protocols and is commonly used during authorized penetration tests to identify weak credentials.",
+    "difficulty":"Difficult",
+
+    "command_structure":[
+        "binary",
+        "flags",
+        "pos_args",
+        "raw_args"
+    ],
+
+    "pos_args":[
+        {
+            "name":"service",
+            "description":"Target service to authenticate against, such as ssh://192.168.1.10.",
+            "required":true
+        }
+    ],
+
+    "execution_policy":{
+        "allow_invalid_combinations":true,
+        "allow_missing_flag_value":true,
+        "notes":"Execution errors are preserved to support error-driven learning."
+    },
+
+    "categories":{
+        "credentials":{
+            "label":"Credentials",
+            "description":"Specify usernames and passwords to test."
+        },
+
+        "target":{
+            "label":"Target",
+            "description":"Configure the target service and connection settings."
+        },
+
+        "performance":{
+            "label":"Performance",
+            "description":"Control execution speed and stopping conditions."
+        },
+
+        "miscellaneous":{
+            "label":"Miscellaneous",
+            "description":"Display or save authentication results."
+        }
+    },
+
+    "flags":{
+
+        "Username":{
+            "value":"-l",
+            "category":"credentials",
+            "description":"Specify a single username.",
+            "expects_value":true,
+            "value_hint":"admin",
+            "requires_root":false,
+            "learning_notes":[
+                "Use when testing one known account."
+            ],
+            "common_errors":[]
+        },
+
+        "Username List":{
+            "value":"-L",
+            "category":"credentials",
+            "description":"Specify a file containing usernames.",
+            "expects_value":true,
+            "value_hint":"users.txt",
+            "requires_root":false,
+            "learning_notes":[
+                "Useful when multiple usernames are available."
+            ],
+            "common_errors":[]
+        },
+
+        "Password":{
+            "value":"-p",
+            "category":"credentials",
+            "description":"Specify a single password.",
+            "expects_value":true,
+            "value_hint":"Password123",
+            "requires_root":false,
+            "learning_notes":[
+                "Useful when testing one known password."
+            ],
+            "common_errors":[]
+        },
+
+        "Password List":{
+            "value":"-P",
+            "category":"credentials",
+            "description":"Specify a password wordlist.",
+            "expects_value":true,
+            "value_hint":"rockyou.txt",
+            "requires_root":false,
+            "learning_notes":[
+                "One password attempt is made for each entry in the file."
+            ],
+            "common_errors":[]
+        },
+
+        "Port":{
+            "value":"-s",
+            "category":"target",
+            "description":"Specify a custom service port.",
+            "expects_value":true,
+            "value_hint":"2222",
+            "requires_root":false,
+            "learning_notes":[
+                "Useful when services are not running on their default ports."
+            ],
+            "common_errors":[]
+        },
+
+        "Threads":{
+            "value":"-t",
+            "category":"performance",
+            "description":"Specify the number of concurrent login attempts.",
+            "expects_value":true,
+            "value_hint":"16",
+            "requires_root":false,
+            "learning_notes":[
+                "Higher thread counts increase speed but also increase network activity."
+            ],
+            "common_errors":[]
+        },
+
+        "Exit After Success":{
+            "value":"-f",
+            "category":"performance",
+            "description":"Stop after the first valid credential is discovered.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Reduces unnecessary login attempts once valid credentials have been found."
+            ],
+            "common_errors":[]
+        },
+
+        "Verbose":{
+            "value":"-V",
+            "category":"miscellaneous",
+            "description":"Display every authentication attempt.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Useful for understanding exactly what Hydra is testing."
+            ],
+            "common_errors":[]
+        },
+
+        "Help":{
+            "value":"-h",
+            "category":"miscellaneous",
+            "description":"Display help information.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[],
+            "common_errors":[]
+        }
+
+    },
+
+    "hint_ladder":{
+        "level_1":"Think about what credentials you already have. Do you know a username, a password, or do you have lists of both?",
+        "level_2":"Hydra requires two things: credentials to test and a target service such as SSH, FTP, HTTP, or RDP.",
+        "level_3":"A common workflow specifies either '-l' or '-L' for usernames, '-p' or '-P' for passwords, and finishes with the target service such as 'ssh://192.168.1.10'.",
+        "reveal_instruction":"Provide one or more complete Hydra command examples that directly address the user's most recent question. Base the examples on the command the user most recently executed and the concepts currently being discussed. Explain briefly why each example is appropriate before presenting it."
+    },
+
+    "learning_notes":[
+        "Hydra performs online password attacks against live network services.",
+        "Unlike Hashcat and John the Ripper, every authentication attempt generates network traffic that may be detected or logged by the target.",
+        "Hydra supports dozens of protocols including SSH, FTP, HTTP, SMB, RDP, MySQL, PostgreSQL, and many others.",
+        "Successful password attacks depend heavily on the quality of the username and password lists being tested.",
+        "Hydra should only be used against systems you own or have explicit authorization to assess."
+    ],
+
+    "common_errors":[
+        "Testing the wrong protocol or service.",
+        "Using incorrect username or password lists.",
+        "Launching excessive concurrent login attempts against fragile services.",
+        "Ignoring account lockout policies that may disable user accounts.",
+        "Confusing online password attacks with offline password cracking."
+    ],
+
+    "examples":[
+        {
+            "command":"hydra -l admin -P rockyou.txt ssh://192.168.1.10",
+            "purpose":"Test the 'admin' account against an SSH service using the rockyou password wordlist. This is the most common introductory Hydra workflow."
+        },
+        {
+            "command":"hydra -L users.txt -P passwords.txt ftp://192.168.1.20",
+            "purpose":"Attempt authentication against an FTP service using multiple usernames and passwords during an authorized security assessment."
+        },
+        {
+            "command":"hydra -l root -p toor -f ssh://192.168.1.15",
+            "purpose":"Test a single username and password combination and stop immediately if valid credentials are discovered."
+        }
+    ]
+}

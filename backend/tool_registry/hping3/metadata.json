@@ -1,0 +1,180 @@
+{
+    "tool_name":"Hping 3",
+    "binary":"hping3",
+    "category":"Reconnaissance",
+    "description":"Craft and send custom TCP, UDP, ICMP, and RAW-IP packets for network reconnaissance, firewall testing, host discovery, and security analysis. Hping3 is often described as the packet-oriented equivalent of ping.",
+    "difficulty":"Medium",
+
+    "command_structure":[
+        "binary",
+        "flags",
+        "pos_args",
+        "raw_args"
+    ],
+
+    "pos_args":[
+        {
+            "name":"target",
+            "description":"Hostname or IP address of the target system.",
+            "required":true
+        }
+    ],
+
+    "execution_policy":{
+        "allow_invalid_combinations":true,
+        "allow_missing_flag_value":true,
+        "notes":"Some scan types require elevated privileges. Execution errors are preserved to support error-driven learning."
+    },
+
+    "categories":{
+        "packet_type":{
+            "label":"Packet Type",
+            "description":"Choose the protocol and packet type to transmit."
+        },
+        "scan_control":{
+            "label":"Scan Control",
+            "description":"Control destination ports, packet counts, timing, and TCP flags."
+        },
+        "miscellaneous":{
+            "label":"Miscellaneous",
+            "description":"General utility options."
+        }
+    },
+
+    "flags":{
+
+        "TCP Mode":{
+            "value":"-S",
+            "category":"packet_type",
+            "description":"Send TCP SYN packets.",
+            "expects_value":false,
+            "requires_root":true,
+            "learning_notes":[
+                "Frequently used for firewall testing and host discovery."
+            ],
+            "common_errors":[]
+        },
+
+        "UDP Mode":{
+            "value":"--udp",
+            "category":"packet_type",
+            "description":"Send UDP packets instead of TCP packets.",
+            "expects_value":false,
+            "requires_root":true,
+            "learning_notes":[
+                "Useful for testing UDP services."
+            ],
+            "common_errors":[]
+        },
+
+        "ICMP Mode":{
+            "value":"--icmp",
+            "category":"packet_type",
+            "description":"Send ICMP Echo Requests similar to ping.",
+            "expects_value":false,
+            "requires_root":true,
+            "learning_notes":[
+                "Provides ping-like functionality with additional customization."
+            ],
+            "common_errors":[]
+        },
+
+        "Destination Port":{
+            "value":"-p",
+            "category":"scan_control",
+            "description":"Specify the destination port.",
+            "expects_value":true,
+            "value_hint":"80",
+            "requires_root":false,
+            "learning_notes":[
+                "Required when probing specific TCP or UDP services."
+            ],
+            "common_errors":[
+                "Missing destination port."
+            ]
+        },
+
+        "Packet Count":{
+            "value":"-c",
+            "category":"scan_control",
+            "description":"Send a fixed number of packets before stopping.",
+            "expects_value":true,
+            "value_hint":"5",
+            "requires_root":false,
+            "learning_notes":[
+                "Useful for repeatable testing."
+            ],
+            "common_errors":[]
+        },
+
+        "Verbose":{
+            "value":"-V",
+            "category":"miscellaneous",
+            "description":"Display verbose output.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Useful when analyzing responses."
+            ],
+            "common_errors":[]
+        },
+
+        "Help":{
+            "value":"--help",
+            "category":"miscellaneous",
+            "description":"Display help information.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[],
+            "common_errors":[]
+        },
+
+        "Version":{
+            "value":"--version",
+            "category":"miscellaneous",
+            "description":"Display the installed version of hping3.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[],
+            "common_errors":[]
+        }
+    },
+
+    "hint_ladder":{
+        "level_1":"Think about what kind of packet you want to send. Do you need TCP, UDP, or ICMP?",
+        "level_2":"Hping3 allows you to craft packets manually rather than relying on default operating system behavior.",
+        "level_3":"A common reconnaissance technique is sending TCP SYN packets to a specific port using '-S' together with '-p'.",
+        "reveal_instruction":"Provide one or more complete hping3 command examples that directly address the user's most recent question. Base the examples on the command the user most recently executed and the concepts currently being discussed. Explain briefly why each example is appropriate before presenting it."
+    },
+
+    "learning_notes":[
+        "Hping3 extends the basic functionality of ping by allowing complete control over packet construction.",
+        "Security professionals commonly use hping3 for firewall testing, packet crafting, host discovery, and network troubleshooting.",
+        "Unlike ping, hping3 supports TCP, UDP, ICMP, and RAW-IP packets.",
+        "Understanding TCP flags such as SYN is valuable before using hping3 extensively.",
+        "Many hping3 operations require root privileges because they create raw network packets."
+    ],
+
+    "common_errors":[
+        "Running hping3 without sufficient privileges for raw packet generation.",
+        "Forgetting to specify a destination port when sending TCP packets.",
+        "Assuming hping3 performs automatic port scanning like Nmap.",
+        "Using extremely short packet intervals that unintentionally flood a network.",
+        "Interpreting missing responses without considering firewall filtering."
+    ],
+
+    "examples":[
+        {
+            "command":"sudo hping3 --icmp scanme.nmap.org",
+            "purpose":"Send customizable ICMP Echo Requests to verify network reachability while demonstrating hping3's packet crafting capabilities."
+        },
+        {
+            "command":"sudo hping3 -S -p 80 -c 5 scanme.nmap.org",
+            "purpose":"Send five TCP SYN packets to port 80 to observe how the target responds to connection attempts during reconnaissance."
+        },
+        {
+            "command":"sudo hping3 --udp -p 53 -c 4 scanme.nmap.org",
+            "purpose":"Transmit UDP packets to a DNS service to understand how UDP-based services respond during network reconnaissance."
+        }
+    ]
+}

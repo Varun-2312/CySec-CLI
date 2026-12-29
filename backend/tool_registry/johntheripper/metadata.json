@@ -1,0 +1,192 @@
+{
+    "tool_name":"John The Ripper",
+    "binary":"john",
+    "category":"Password Cracking",
+    "description":"Recover plaintext passwords from hashes using one of the most versatile password cracking tools available. John the Ripper supports automatic hash format detection, multiple attack modes, and a wide variety of password hash algorithms.",
+    "difficulty":"Difficult",
+
+    "command_structure":[
+        "binary",
+        "flags",
+        "pos_args",
+        "raw_args"
+    ],
+
+    "pos_args":[
+        {
+            "name":"hash_file",
+            "description":"File containing one or more password hashes.",
+            "required":true
+        }
+    ],
+
+    "execution_policy":{
+        "allow_invalid_combinations":true,
+        "allow_missing_flag_value":true,
+        "notes":"Execution errors are preserved to support error-driven learning."
+    },
+
+    "categories":{
+        "attack_mode":{
+            "label":"Attack Mode",
+            "description":"Choose how candidate passwords are generated."
+        },
+
+        "hash_format":{
+            "label":"Hash Format",
+            "description":"Specify or inspect supported password hash formats."
+        },
+
+        "output":{
+            "label":"Output",
+            "description":"Display recovered passwords and execution information."
+        },
+
+        "miscellaneous":{
+            "label":"Miscellaneous",
+            "description":"General utility options."
+        }
+    },
+
+    "flags":{
+
+        "Wordlist":{
+            "value":"--wordlist",
+            "category":"attack_mode",
+            "description":"Specify a wordlist for dictionary attacks.",
+            "expects_value":true,
+            "value_hint":"rockyou.txt",
+            "requires_root":false,
+            "learning_notes":[
+                "Dictionary attacks are usually attempted before brute-force attacks."
+            ],
+            "common_errors":[
+                "Missing or incorrect wordlist path."
+            ]
+        },
+
+        "Rules":{
+            "value":"--rules",
+            "category":"attack_mode",
+            "description":"Apply rule-based mutations to candidate passwords.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Rules generate password variations without requiring larger wordlists."
+            ],
+            "common_errors":[]
+        },
+
+        "Single Crack":{
+            "value":"--single",
+            "category":"attack_mode",
+            "description":"Use Single Crack mode to generate password guesses from user information.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Often surprisingly effective against real-world password databases."
+            ],
+            "common_errors":[]
+        },
+
+        "Incremental":{
+            "value":"--incremental",
+            "category":"attack_mode",
+            "description":"Perform an incremental brute-force attack.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Incremental mode is much slower but explores a larger password space."
+            ],
+            "common_errors":[]
+        },
+
+        "Format":{
+            "value":"--format",
+            "category":"hash_format",
+            "description":"Specify the password hash format.",
+            "expects_value":true,
+            "value_hint":"NT, Raw-MD5",
+            "requires_root":false,
+            "learning_notes":[
+                "John can often detect the format automatically, but specifying it can improve accuracy."
+            ],
+            "common_errors":[
+                "Choosing an incorrect hash format."
+            ]
+        },
+
+        "List Formats":{
+            "value":"--list=formats",
+            "category":"hash_format",
+            "description":"Display every password hash format supported by John.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Useful when identifying supported cracking algorithms."
+            ],
+            "common_errors":[]
+        },
+
+        "Show Cracked":{
+            "value":"--show",
+            "category":"output",
+            "description":"Display passwords that have already been recovered.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Does not perform additional cracking."
+            ],
+            "common_errors":[]
+        },
+
+        "Help":{
+            "value":"--help",
+            "category":"miscellaneous",
+            "description":"Display help information.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[],
+            "common_errors":[]
+        }
+
+    },
+
+    "hint_ladder":{
+        "level_1":"Think about how you want John to generate password candidates. Will you use a wordlist, password mutation rules, or brute-force?",
+        "level_2":"John primarily requires a hash file. Additional options control how candidate passwords are generated and whether a specific hash format should be used.",
+        "level_3":"A common workflow uses '--wordlist' with a password list, optionally combined with '--rules' to generate additional password variations.",
+        "reveal_instruction":"Provide one or more complete John the Ripper command examples that directly address the user's most recent question. Base the examples on the command the user most recently executed and the concepts currently being discussed. Explain briefly why each example is appropriate before presenting it."
+    },
+
+    "learning_notes":[
+        "John the Ripper performs offline password cracking and never communicates with the target system during the cracking process.",
+        "Unlike Hashcat, John can often detect password hash formats automatically.",
+        "Rule-based attacks create thousands of password variations from relatively small wordlists.",
+        "Single Crack mode intelligently generates password guesses using information associated with user accounts.",
+        "John the Ripper is widely used during password audits, penetration testing, and digital forensics."
+    ],
+
+    "common_errors":[
+        "Providing an incorrect hash format.",
+        "Using extremely small or poor-quality wordlists.",
+        "Running Incremental mode before attempting faster dictionary attacks.",
+        "Assuming John performs online password attacks.",
+        "Forgetting to review recovered passwords using '--show'."
+    ],
+
+    "examples":[
+        {
+            "command":"john hashes.txt",
+            "purpose":"Allow John the Ripper to automatically detect the hash format and begin cracking using its default attack strategy."
+        },
+        {
+            "command":"john --wordlist=rockyou.txt --rules hashes.txt",
+            "purpose":"Perform a dictionary attack using the rockyou wordlist while applying password mutation rules to generate additional candidate passwords."
+        },
+        {
+            "command":"john --show hashes.txt",
+            "purpose":"Display passwords that have already been successfully recovered without performing additional cracking."
+        }
+    ]
+}

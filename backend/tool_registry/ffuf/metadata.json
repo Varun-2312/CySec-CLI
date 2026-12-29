@@ -1,0 +1,202 @@
+{
+    "tool_name":"FFUF",
+    "binary":"ffuf",
+    "category":"Brute Force",
+    "description":"Discover hidden directories, files, virtual hosts, parameters, and API endpoints by fuzzing HTTP requests with wordlists. FFUF is one of the fastest and most widely used web content discovery tools during penetration testing.",
+    "difficulty":"Difficult",
+
+    "command_structure":[
+        "binary",
+        "flags",
+        "pos_args",
+        "raw_args"
+    ],
+
+    "pos_args":[
+        {
+            "name":"",
+            "description":"FFUF does not use positional arguments. Targets and wordlists are supplied using flags such as -u and -w.",
+            "required":false
+        }
+    ],
+
+    "execution_policy":{
+        "allow_invalid_combinations":true,
+        "allow_missing_flag_value":true,
+        "notes":"Execution errors are preserved to support error-driven learning."
+    },
+
+    "categories":{
+        "target":{
+            "label":"Target & Wordlists",
+            "description":"Specify the target URL and the wordlist used during fuzzing."
+        },
+        "filtering":{
+            "label":"Filtering",
+            "description":"Hide responses that are not useful."
+        },
+        "matching":{
+            "label":"Matching",
+            "description":"Only display responses that satisfy specific conditions."
+        },
+        "miscellaneous":{
+            "label":"Miscellaneous",
+            "description":"General utility and information options."
+        }
+    },
+
+    "flags":{
+        "Target URL":{
+            "value":"-u",
+            "category":"target",
+            "description":"Specify the target URL. Replace the location to fuzz with the keyword FUZZ.",
+            "expects_value":true,
+            "value_hint":"http://example.com/FUZZ",
+            "requires_root":false,
+            "learning_notes":[
+                "FUZZ is replaced by every entry in the supplied wordlist."
+            ],
+            "common_errors":[
+                "Forgetting to include FUZZ in the URL."
+            ]
+        },
+
+        "Wordlist":{
+            "value":"-w",
+            "category":"target",
+            "description":"Specify the wordlist used during fuzzing.",
+            "expects_value":true,
+            "value_hint":"common.txt",
+            "requires_root":false,
+            "learning_notes":[
+                "Every line becomes one fuzzing attempt."
+            ],
+            "common_errors":[]
+        },
+
+        "Filter Status":{
+            "value":"-fc",
+            "category":"filtering",
+            "description":"Hide responses with specified HTTP status codes.",
+            "expects_value":true,
+            "value_hint":"404",
+            "requires_root":false,
+            "learning_notes":[
+                "Very commonly used to remove 404 pages."
+            ],
+            "common_errors":[]
+        },
+
+        "Filter Size":{
+            "value":"-fs",
+            "category":"filtering",
+            "description":"Hide responses with a specified response size.",
+            "expects_value":true,
+            "value_hint":"1234",
+            "requires_root":false,
+            "learning_notes":[
+                "Useful when every invalid page returns the same size."
+            ],
+            "common_errors":[]
+        },
+
+        "Match Status":{
+            "value":"-mc",
+            "category":"matching",
+            "description":"Display only responses with specified HTTP status codes.",
+            "expects_value":true,
+            "value_hint":"200,301,302",
+            "requires_root":false,
+            "learning_notes":[
+                "One of the most frequently used FFUF options."
+            ],
+            "common_errors":[]
+        },
+
+        "Match Size":{
+            "value":"-ms",
+            "category":"matching",
+            "description":"Display only responses having the specified response size.",
+            "expects_value":true,
+            "value_hint":"512",
+            "requires_root":false,
+            "learning_notes":[
+                "Useful when looking for responses with identical sizes."
+            ],
+            "common_errors":[]
+        },
+
+        "Help":{
+            "value":"-h",
+            "category":"miscellaneous",
+            "description":"Display help information.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[],
+            "common_errors":[]
+        },
+
+        "Output File":{
+            "value":"-o",
+            "category":"miscellaneous",
+            "description":"Write results to a file.",
+            "expects_value":true,
+            "value_hint":"results.json",
+            "requires_root":false,
+            "learning_notes":[
+                "Supports multiple output formats."
+            ],
+            "common_errors":[]
+        },
+
+        "Verbose":{
+            "value":"-v",
+            "category":"miscellaneous",
+            "description":"Enable verbose output.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Shows additional information during fuzzing."
+            ],
+            "common_errors":[]
+        }
+    },
+
+    "hint_ladder":{
+        "level_1":"Think about which part of the HTTP request you want to brute-force. Is it the path, filename, subdomain, or a parameter?",
+        "level_2":"FFUF replaces the keyword FUZZ with every entry from a supplied wordlist. The location of FUZZ determines what is being fuzzed.",
+        "level_3":" basic FFUF scan requires two essential pieces of information:a target URL containing FUZZ and a wordlist supplied with -w.",
+        "reveal_instruction":"Provide one or more complete ffuf command examples that directly address the user's most recent question. Base the examples on the command the user most recently executed and the concepts currently being discussed. Explain briefly why each example is appropriate before presenting it."
+    },
+
+    "learning_notes":[
+        "FFUF performs content discovery by replacing the keyword FUZZ with entries from a wordlist.",
+        "Wordlists are just as important as the FFUF command itself. Better wordlists often produce better results.",
+        "Filtering and matching responses helps eliminate false positives and quickly identify interesting resources.",
+        "FFUF is commonly used to discover hidden directories, files, parameters, APIs, and virtual hosts during web reconnaissance.",
+        "Understanding HTTP response codes, response sizes, and redirects is essential for interpreting FFUF results correctly."
+    ],
+
+    "common_errors":[
+       "Forgetting to include the FUZZ keyword in the target URL.",
+        "Using an incorrect or empty wordlist.",
+        "Treating every HTTP 200 response as a successful discovery.",
+        "Ignoring redirects and response sizes.",
+        "Launching aggressive fuzzing against production systems without authorization. "
+    ],
+
+    "examples":[
+        {
+            "command":"ffuf -u http://example.com/FUZZ -w common.txt",
+            "purpose":"Discover hidden directories by replacing FUZZ with every entry in the supplied wordlist. This is the most common introductory FFUF workflow."
+        },
+        {
+            "command":"ffuf -u http://example.com/FUZZ -w common.txt -mc 200,301,302",
+            "purpose":"Display only successful and redirected responses, reducing noise and making interesting findings easier to identify during reconnaissance."
+        },
+        {
+            "command":"ffuf -u http://FUZZ.example.com -w subdomains.txt -fc 404",
+            "purpose":"Discover virtual hosts by fuzzing the subdomain portion of the URL while filtering out standard \"Not Found\" responses. This demonstrates that FFUF can fuzz more than just directories."
+        }
+    ]
+}

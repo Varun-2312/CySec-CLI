@@ -1,0 +1,136 @@
+{
+    "tool_name":"IFCONFIG",
+    "binary":"ifconfig",
+    "category":"Linux Basics",
+    "description":"Display and inspect network interface configuration on Linux systems. It is commonly used during reconnaissance and post-exploitation to identify network interfaces, IP addresses, and network configuration.",
+    "difficulty":"Easy",
+
+    "command_structure":[
+        "binary",
+        "flags",
+        "pos_args",
+        "raw_args"
+    ],
+
+    "pos_args":[
+        {
+            "name":"interface",
+            "description":"Optional network interface to inspect, such as eth0, wlan0 or lo.",
+            "required":false
+        }
+    ],
+
+    "execution_policy":{
+        "allow_invalid_combinations":true,
+        "allow_missing_flag_value":true,
+        "notes":"Execution errors are preserved to support error-driven learning."
+    },
+
+    "categories":{
+        "interface_information":{
+            "label":"Interface Information",
+            "description":"Display information about network interfaces."
+        },
+        "miscellaneous":{
+            "label":"Miscellaneous",
+            "description":"General utility and information options."
+        }
+    },
+
+    "flags":{
+        "All Interfaces":{
+            "value":"-a",
+            "category":"interface_information",
+            "description":"Display information for all network interfaces, including inactive ones.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Useful for discovering interfaces that are currently down.",
+                "Frequently used during Linux enumeration."
+            ],
+            "common_errors":[]
+        },
+
+        "Short Format":{
+            "value":"-s",
+            "category":"interface_information",
+            "description":"Display a concise summary of interface statistics.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Useful when only interface statistics are needed."
+            ],
+            "common_errors":[]
+        },
+
+        "Verbose":{
+            "value":"-v",
+            "category":"interface_information",
+            "description":"Display additional diagnostic information where supported.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[
+                "Support varies depending on the Linux distribution."
+            ],
+            "common_errors":[]
+        },
+
+        "Help":{
+            "value":"--help",
+            "category":"miscellaneous",
+            "description":"Display help information.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[],
+            "common_errors":[]
+        },
+
+        "Version":{
+            "value":"--version",
+            "category":"miscellaneous",
+            "description":"Display the installed version of ifconfig.",
+            "expects_value":false,
+            "requires_root":false,
+            "learning_notes":[],
+            "common_errors":[]
+        }
+    },
+
+    "hint_ladder":{
+        "level_1":"Think about what networking information you need from the current machine. Are you looking for interfaces, IP addresses, or interface statistics?",
+        "level_2":"ifconfig can display a single interface or every available interface on the system.",
+        "level_3":"The '-a' flag is commonly used during Linux enumeration because it reveals both active and inactive interfaces.",
+        "reveal_instruction":"Provide one or more complete ifconfig command examples that directly address the user's most recent question. Base the examples on the command the user most recently executed and the concepts currently being discussed. Explain briefly why each example is appropriate before presenting it."
+    },
+
+    "learning_notes":[
+        "ifconfig is one of the classic Linux networking utilities used for interface enumeration.",
+        "Although many modern Linux distributions prefer the 'ip' command, ifconfig is still commonly encountered in penetration testing labs and legacy systems.",
+        "Network interfaces reveal valuable information such as IP addresses, MAC addresses, and packet statistics.",
+        "Inactive interfaces may provide clues about additional networks or previous configurations.",
+        "Network enumeration is often one of the first steps after gaining access to a Linux system."
+    ],
+
+    "common_errors":[
+        "Assuming ifconfig is installed on every Linux distribution.",
+        "Confusing the loopback interface (lo) with a physical network interface.",
+        "Ignoring inactive interfaces that may still contain useful information.",
+        "Assuming ifconfig modifies interfaces when only viewing information.",
+        "Overlooking the modern 'ip addr' command, which replaces ifconfig on many systems."
+    ],
+
+    "examples":[
+        {
+            "command":"ifconfig",
+            "purpose":"Display information about active network interfaces to identify the current machine's network configuration."
+        },
+        {
+            "command":"ifconfig -a",
+            "purpose":"Display all network interfaces, including inactive ones. This is commonly used during Linux enumeration to discover hidden or disabled interfaces."
+        },
+        {
+            "command":"ifconfig eth0",
+            "purpose":"Inspect a specific interface to view its IP address, MAC address, and packet statistics."
+        }
+    ]
+}
